@@ -6,15 +6,24 @@ public class HorseController : MonoBehaviour
     // Movimiento y control del caballo.
 
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("Movimiento")]
+    public float fuerzaAvance = 10f;
+
+    private Rigidbody rb;
+
     void Start()
     {
-        
+        // Obtenemos el Rigidbody del caballo
+        rb = GetComponent<Rigidbody>();
     }
 
-    // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
-        
+        // Comprobamos si pulsamos espacio
+        if (Input.GetKey(KeyCode.Space))
+        {
+            // Aplicamos una fuerza hacia delante
+            rb.AddForce(transform.forward * fuerzaAvance);
+        }
     }
 }
